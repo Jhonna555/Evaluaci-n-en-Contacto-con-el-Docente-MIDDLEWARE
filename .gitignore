@@ -1,0 +1,70 @@
+
+# =====================================================
+# SANTA CLARA GARDENS
+# PROYECTO FINAL - EVALUACION EN CONTACTO CON EL DOCENTE
+# =====================================================
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Certificados y claves privadas
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Pruebas automatizadas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editores de código
+.vscode/
+.idea/
+
+# Bases de datos y respaldos
+*.bak
+*.mdf
+*.ldf
+*.db
+*.sqlite3
+
+# Registros y archivos temporales
+*.log
+*.tmp
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Evidencias con información privada
+evidencias_privadas/
+
+# Informes anteriores y posibles capturas sensibles
+docs/Informe_TA2_Salazar_Jhonnatan.docx
+docs/Informe_TA2_Salazar_Jhonnatan.pdf
+
+
+# Informes academicos y documentos privados
+*.docx
+*.pdf
