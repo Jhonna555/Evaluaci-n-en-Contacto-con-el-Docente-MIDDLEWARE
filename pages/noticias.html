@@ -82,84 +82,67 @@
     </nav>
    </div>
   </header>
-  <!-- =====================================================
-         CONTENIDO PRINCIPAL
-    ====================================================== -->
-  <main id="contenido">
-   <section class="page-hero">
-    <div class="container">
-     <p class="eyebrow">
-      Novedades
-     </p>
-     <h1>
-      Noticias
-     </h1>
-     <p>
-      Notas informativas de demostración sobre el mundo de las rosas.
-     </p>
-    </div>
-   </section>
-   <section class="section">
-    <div class="container">
-     <p class="note">
-      Las siguientes notas son contenido de ejemplo elaborado para este trabajo académico; no representan comunicados reales de la empresa.
-     </p>
-     <div class="three-columns" id="listaNoticias">
-      <article class="info-card">
-       <p class="section-label">
-        Cultivo
-       </p>
-       <h2>
-        El cuidado detrás de cada rosa
-       </h2>
-       <p>
-        La planificación del cultivo y la selección visual contribuyen a mantener una presentación consistente.
-       </p>
-       <button aria-expanded="false" class="text-link noticia-toggle" type="button">
-        Leer más →
-       </button>
-       <p class="extra-noticia" hidden="">
-        El manejo cuidadoso después del corte también ayuda a preservar la presentación del producto durante su preparación.
-       </p>
-      </article>
-      <article class="info-card">
-       <p class="section-label">
-        Variedades
-       </p>
-       <h2>
-        Colores para cada ocasión
-       </h2>
-       <p>
-        Las rosas rojas, blancas, amarillas y bicolores permiten composiciones muy distintas.
-       </p>
-       <button aria-expanded="false" class="text-link noticia-toggle" type="button">
-        Leer más →
-       </button>
-       <p class="extra-noticia" hidden="">
-        El catálogo permite comparar nombres y colores mediante un filtro interactivo desarrollado con jQuery.
-       </p>
-      </article>
-      <article class="info-card">
-       <p class="section-label">
-        Servicio
-       </p>
-       <h2>
-        La importancia de la confianza
-       </h2>
-       <p>
-        La comunicación clara entre productor y cliente es parte esencial de una buena experiencia.
-       </p>
-       <button aria-expanded="false" class="text-link noticia-toggle" type="button">
-        Leer más →
-       </button>
-       <p class="extra-noticia" hidden="">
-        La consistencia y la atención son pilares del enfoque comercial planteado en este proyecto.
-       </p>
-      </article>
-     </div>
-    </div>
-   </section>
-  </main>
+  
+<!-- =====================================================
+     CONTENIDO PRINCIPAL - NOTICIAS
+====================================================== -->
+
+<main id="contenido">
+
+    <section class="page-hero">
+        <div class="container">
+
+            <p class="eyebrow">
+                Actualidad empresarial
+            </p>
+
+            <h1>Noticias</h1>
+
+            <p>
+                Descubre las novedades, historias y
+                actividades de Santa Clara Gardens.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="stats-heading">
+
+                <p class="section-label">
+                    Nuestro mundo florícola
+                </p>
+
+                <h2>Últimas noticias</h2>
+
+                <p>
+                    Conoce más sobre nuestras rosas,
+                    procesos productivos y actividades
+                    empresariales.
+                </p>
+
+            </div>
+
+            <p
+                id="estadoNoticias"
+                class="results"
+                role="status"
+                aria-live="polite">
+                Consultando noticias...
+            </p>
+
+            <div
+                class="news-grid"
+                id="catalogoNoticias">
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
   <!-- =====================================================
          PIE DE PÁGINA
     ====================================================== -->
@@ -206,7 +189,7 @@
    ↑
   </button>
   <script src="../js/jquery.min.js"></script>
-  <script src="../js/datos.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/noticias.js"></script>
  </body>
 </html>

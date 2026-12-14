@@ -13,6 +13,9 @@ from flask import Flask, request, jsonify, send_from_directory
 from python.contacto import guardar_contacto
 from python.correo import enviar_acuse_recibido
 from python.api_clima import obtener_clima, ErrorClima
+from python.gestor_productos import obtener_productos
+from python.gestor_ofertas import obtener_ofertas
+from python.gestor_noticias import obtener_noticias
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -185,6 +188,94 @@ def consultar_clima():
 # =========================================================
 # INICIO DEL SERVIDOR
 # =========================================================
+
+
+# =========================================================
+# API REST - PRODUCTOS
+# =========================================================
+
+@app.route("/api/productos", methods=["GET"])
+def consultar_productos():
+
+    try:
+
+        productos = obtener_productos()
+
+        return jsonify({
+            "ok": True,
+            "total": len(productos),
+            "productos": productos
+        }), 200
+
+    except Exception:
+
+        app.logger.exception(
+            "Error al consultar productos."
+        )
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible consultar los productos."
+        }), 500
+
+
+# =========================================================
+# API REST - OFERTAS DEL MES
+# =========================================================
+
+@app.route("/api/ofertas", methods=["GET"])
+def consultar_ofertas():
+
+    try:
+
+        ofertas = obtener_ofertas()
+
+        return jsonify({
+            "ok": True,
+            "total": len(ofertas),
+            "ofertas": ofertas
+        }), 200
+
+    except Exception:
+
+        app.logger.exception(
+            "Error al consultar ofertas."
+        )
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible consultar las ofertas."
+        }), 500
+
+
+# =========================================================
+# API REST - NOTICIAS
+# =========================================================
+
+@app.route("/api/noticias", methods=["GET"])
+def consultar_noticias():
+
+    try:
+
+        noticias = obtener_noticias()
+
+        return jsonify({
+            "ok": True,
+            "total": len(noticias),
+            "noticias": noticias
+        }), 200
+
+    except Exception:
+
+        app.logger.exception(
+            "Error al consultar noticias."
+        )
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible consultar las noticias."
+        }), 500
+
 
 if __name__ == "__main__":
     app.run(

@@ -45,7 +45,9 @@ EXCLUIDOS = {
     ".git",
     "__pycache__",
     ".vscode",
-    ".idea"
+    ".idea",
+    ".pytest_cache",
+    "evidencias_privadas"
 }
 
 
@@ -83,7 +85,21 @@ def obtener_archivos():
                 continue
 
             if archivo.suffix.lower() in (
-                ".pyc", ".log", ".bak", ".mdf", ".ldf"
+                ".pyc",
+                ".pyo",
+                ".log",
+                ".bak",
+                ".mdf",
+                ".ldf",
+                ".docx",
+                ".pdf",
+                ".zip",
+                ".rar",
+                ".7z",
+                ".pem",
+                ".key",
+                ".pfx",
+                ".p12"
             ):
                 continue
 

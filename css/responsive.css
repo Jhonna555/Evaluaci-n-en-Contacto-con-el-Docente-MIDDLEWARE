@@ -173,3 +173,120 @@
     }
 
 }
+
+
+/* =========================================================
+   PROYECTO FINAL - INDICADORES RESPONSIVOS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .stat-card {
+        padding: 25px 15px;
+    }
+
+    .stats-heading {
+        margin-bottom: 25px;
+    }
+
+}
+
+
+/* ORGANIGRAMA RESPONSIVO */
+
+@media (max-width: 780px) {
+
+    .org-areas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .org-gerencia {
+        margin-bottom: 25px;
+    }
+
+    .org-gerencia::after,
+    .org-areas::before,
+    .org-area::before {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   LOCALIZACION RESPONSIVA
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .location-map iframe {
+        height: 350px;
+    }
+
+    .location-details {
+        padding: 18px;
+    }
+
+    .location-actions {
+        flex-direction: column;
+    }
+
+    .location-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .location-map iframe {
+        height: 280px;
+    }
+}
+
+
+/* NOTICIAS RESPONSIVAS */
+
+@media (max-width: 768px) {
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .news-card img {
+        height: 280px;
+    }
+
+    .news-content {
+        padding: 22px;
+    }
+
+    .news-content h3 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .news-card img {
+        height: 230px;
+    }
+
+    .news-content {
+        padding: 18px;
+    }
+}

@@ -106,6 +106,54 @@ class GestorProductos:
         self.conexion.close()
 
 
+# =========================================================
+# PROYECTO FINAL - CONSULTA DE PRODUCTOS DISPONIBLES
+# =========================================================
+
+from contextlib import closing
+from python.conexion import obtener_conexion
+
+
+def obtener_productos():
+    """
+    Recupera los productos disponibles desde SQL Server,
+    incluyendo la categoria, descripcion e imagen.
+    """
+
+    consulta = """
+        SELECT
+            p.id_producto AS id,
+            p.nombre,
+            c.nombre AS color,
+            p.descripcion,
+            p.imagen
+        FROM dbo.producto AS p
+        INNER JOIN dbo.categoria AS c
+            ON p.id_categoria = c.id_categoria
+        WHERE p.disponible = 1
+          AND p.id_empresa = ?
+        ORDER BY p.nombre;
+    """
+
+    with closing(obtener_conexion()) as conexion:
+
+        with closing(conexion.cursor()) as cursor:
+
+            cursor.execute(consulta, 1)
+
+            columnas = [
+                columna[0]
+                for columna in cursor.description
+            ]
+
+            productos = [
+                dict(zip(columnas, fila))
+                for fila in cursor.fetchall()
+            ]
+
+    return productos
+
+
 def main():
     """Menú: while, if/elif/else, excepciones y POO."""
     gestor = GestorProductos()

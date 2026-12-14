@@ -85,54 +85,62 @@
   <!-- =====================================================
          CONTENIDO PRINCIPAL
     ====================================================== -->
+  
   <main id="contenido">
-   <section class="page-hero">
-    <div class="container">
-     <p class="eyebrow">
-      Selección destacada
-     </p>
-     <h1>
-      Oferta del mes
-     </h1>
-     <p>
-      Conoce las características de nuestra variedad protagonista.
-     </p>
-    </div>
-   </section>
-   <section class="section">
-    <div class="container split">
-     <img alt="Rosa High Magic en tonos amarillo y rojo" class="feature-image" src="../images/high-magic.jpg"/>
-     <div>
-      <p class="section-label">
-       Variedad destacada · Noviembre 2026
-      </p>
-      <h2>
-       High Magic
-      </h2>
-      <p>
-       Rosa bicolor con pétalos en tonos cálidos y contraste llamativo. Ideal para composiciones florales de alto impacto visual.
-      </p>
-      <ul class="check-list">
-       <li>
-        Color: amarillo y rojo
-       </li>
-       <li>
-        Categoría: rosa de corte
-       </li>
-       <li>
-        Característica: combinación bicolor distintiva
-       </li>
-      </ul>
-      <p class="note">
-       Demostración académica: no se publica un descuento ni precio comercial sin datos confirmados.
-      </p>
-      <a class="btn btn-dark" href="contacto.html">
-       Consultar disponibilidad
-      </a>
-     </div>
-    </div>
-   </section>
+
+      <section class="page-hero">
+          <div class="container">
+
+              <p class="eyebrow">
+                  Selección destacada
+              </p>
+
+              <h1>Ofertas del mes</h1>
+
+              <p>
+                  Descubre nuestras variedades destacadas
+                  y las ofertas disponibles actualmente.
+              </p>
+
+          </div>
+      </section>
+
+      <section class="section">
+          <div class="container">
+
+              <div class="stats-heading">
+
+                  <p class="section-label">
+                      Selección de temporada
+                  </p>
+
+                  <h2>Ofertas vigentes</h2>
+
+                  <p>
+                      Consulta las variedades seleccionadas
+                      para este mes.
+                  </p>
+
+              </div>
+
+              <p
+                  id="estadoOfertas"
+                  class="results"
+                  role="status"
+                  aria-live="polite">
+                  Consultando ofertas...
+              </p>
+
+              <div
+                  class="cards"
+                  id="catalogoOfertas">
+              </div>
+
+          </div>
+      </section>
+
   </main>
+
   <!-- =====================================================
          PIE DE PÁGINA
     ====================================================== -->
@@ -179,7 +187,7 @@
    ↑
   </button>
   <script src="../js/jquery.min.js"></script>
-  <script src="../js/datos.js"></script>
+  <!-- <script src="../js/datos.js"></script> -->
   <script src="../js/main.js"></script>
  </body>
 </html>

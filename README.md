@@ -1,57 +1,321 @@
-# Trabajo Autónomo 2 — Santa Clara Gardens
 
-**Estudiante:** Jhonnatan Salazar  
-**Asignatura:** Programación de Middleware y Seguridad de la Base de Datos  
-**Docente:** Iveth Tello Hidalgo  
-**Fecha:** 6 de diciembre de 2026  
-**Universidad:** Universidad Internacional del Ecuador (UIDE)
+# Santa Clara Gardens
 
-## Descripción
-Continuación del TA1: portal de rosas con ocho secciones. Flask integra el formulario de contacto con SQL Server mediante pyodbc, envía un acuse por SMTP con STARTTLS y consume OpenWeatherMap mediante HTTP y JSON. El script FTP transfiere el proyecto a FileZilla Server local. El catálogo continúa utilizando `js/datos.js`; no consulta SQL Server en tiempo real.
+## Evaluación en Contacto con el Docente - Middleware
 
-## Estructura
-- `app.py`: rutas públicas y API REST.
-- `pages/`, `css/`, `js/`, `images/`: interfaz web.
-- `python/`: conexión, contacto, correo, clima, FTP, gestor CRUD y dependencias.
-- `sql/`: scripts de creación de la base y la tabla Contacto.
-- `docs/`: modelo E/R, diagrama e informe académico.
+### Información académica
 
-## Instalación en Windows
-Requisitos: Python (probado con 3.14), Git, SQL Server 2017 o posterior, SSMS y Microsoft ODBC Driver 18 para SQL Server. Para correo y clima se necesita Internet; para FTP, FileZilla Server local.
+- Universidad: Universidad Internacional del Ecuador (UIDE)
+- Estudiante: Jhonnatan Salazar
+- Semestre: Quinto semestre
+- Actividad: Evaluación en Contacto con el Docente
+- Año: 2026
+
+## 1. Descripción del proyecto
+
+Santa Clara Gardens es un sitio web empresarial orientado
+a la presentación de una empresa florícola ecuatoriana
+dedicada a la producción y exportación de rosas.
+
+El proyecto implementa una arquitectura middleware mediante
+Python y Flask, integrando un frontend web, una base de
+datos SQL Server y servicios externos de correo electrónico,
+información meteorológica y transferencia de archivos.
+
+## 2. Objetivo
+
+Desarrollar un sitio web empresarial funcional mediante la
+integración de diferentes tecnologías y servicios utilizando
+middleware como intermediario entre los componentes
+del sistema.
+
+## 3. Tecnologías utilizadas
+
+| Tecnología | Versión o descripción |
+|---|---|
+| Python | 3.14.6 |
+| Flask | 3.1.3 |
+| pyodbc | 5.5.0 |
+| Requests | 2.34.2 |
+| python-dotenv | 1.2.4 |
+| SQL Server | SQL Server Express |
+| ODBC | Driver 18 for SQL Server |
+| HTML | HTML5 |
+| CSS | CSS3 |
+| JavaScript | JavaScript y jQuery |
+| Correo electrónico | SMTP |
+| Clima | OpenWeatherMap API |
+| Localización | Google Maps |
+| FTP | ftplib de Python |
+| Control de versiones | Git y GitHub |
+| Editor | Visual Studio Code |
+
+## 4. Funcionalidades implementadas
+
+### Home
+
+- Información empresarial.
+- Indicadores corporativos.
+- Variedades destacadas.
+- Información sobre la finca.
+
+### Empresa
+
+- Misión.
+- Visión.
+- Valores corporativos.
+- Organigrama empresarial.
+- Fotografías y cargos de colaboradores.
+
+### Productos
+
+- Recuperación de productos desde SQL Server.
+- Visualización dinámica de imágenes y descripciones.
+- Búsqueda por nombre.
+- Filtros por categorías.
+
+### Ofertas del mes
+
+- Consulta de ofertas desde SQL Server.
+- Validación de fechas de vigencia.
+- Visualización de ofertas activas.
+- Exclusión de ofertas vencidas.
+
+### Localización
+
+- Dirección de la empresa.
+- Integración de Google Maps.
+- Enlace de acceso a la ubicación geográfica.
+
+### Contacto
+
+- Formulario con nombre, email y mensaje.
+- Botón Guardar.
+- Almacenamiento de solicitudes en SQL Server.
+- Envío automático de correo de confirmación.
+- Número de referencia de la solicitud.
+
+### Noticias
+
+- Recuperación dinámica desde SQL Server.
+- Fecha de publicación.
+- Título.
+- Contenido.
+- Imagen.
+- Control del estado de publicación.
+
+### Clima
+
+- Integración con OpenWeatherMap.
+- Temperatura actual.
+- Humedad.
+- Condiciones meteorológicas.
+- Velocidad del viento.
+- Fecha de actualización.
+
+## 5. Arquitectura del sistema
+
+```mermaid
+flowchart TD
+    A[Frontend HTML CSS JavaScript] <--> B[Middleware Flask]
+    B <--> C[SQL Server]
+    B <--> D[OpenWeatherMap API]
+    B --> E[Servidor SMTP]
+    F[Script Python ftplib] --> G[Servidor FTP]
+    H[Git] --> I[GitHub]
+```
+
+## 6. Servicios REST
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | /api/productos | Consulta de productos |
+| GET | /api/ofertas | Consulta de ofertas vigentes |
+| GET | /api/noticias | Consulta de noticias |
+| GET | /api/clima | Consulta del clima actual |
+| POST | /api/contacto | Registro de contacto |
+
+## 7. Base de datos
+
+Nombre de la base de datos:
+
+ta1_santa_clara
+
+Tablas principales:
+
+- empresa
+- categoria
+- producto
+- oferta
+- noticia
+- Contacto
+- consulta
+
+Los scripts de creación y actualización se encuentran
+en el directorio sql.
+
+## 8. Estructura del proyecto
+
+```text
+Proyecto/
+├── css/
+├── docs/
+├── images/
+├── js/
+├── pages/
+├── python/
+│   ├── api_clima.py
+│   ├── conexion.py
+│   ├── contacto.py
+│   ├── correo.py
+│   ├── gestor_noticias.py
+│   ├── gestor_ofertas.py
+│   ├── gestor_productos.py
+│   ├── requirements.txt
+│   └── subir_ftp.py
+├── sql/
+├── tests/
+├── .env.example
+├── .gitignore
+├── app.py
+├── index.html
+└── README.md
+```
+
+## 9. Instalación
+
+Clonar el repositorio:
+
+```powershell
+git clone https://github.com/Jhonna555/Evaluaci-n-en-Contacto-con-el-Docente-MIDDLEWARE.git
+```
+
+Ingresar al proyecto:
+
+```powershell
+cd Evaluaci-n-en-Contacto-con-el-Docente-MIDDLEWARE
+```
+
+Crear el entorno virtual:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r python/requirements.txt
-Copy-Item .env.example .env
 ```
-Si PowerShell impide activar el entorno, ejecutar `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`. No sobrescribir un `.env` ya configurado.
 
-## Base de datos y configuración
-1. Ejecutar `sql/01_crear_base_datos.sql` y luego `sql/02_crear_tabla_contacto.sql` en SSMS. La base se llama `ta1_santa_clara`.
-2. Verificar que Santa Clara Gardens tenga `id_empresa=1` (valor empleado por el módulo de contacto).
-3. Ajustar `DB_SERVER` a la instancia local; la conexión usa autenticación de Windows. El certificado se acepta para desarrollo local.
-4. Configurar `SMTP_USER` y `SMTP_PASSWORD` con una contraseña de aplicación de Gmail, `OPENWEATHER_API_KEY` y coordenadas `WEATHER_LAT=0.05`, `WEATHER_LON=-78.18` (aproximadas).
-5. Para FTP configurar `FTP_HOST=127.0.0.1`, `FTP_PORT=21`, `FTP_USER`, `FTP_PASSWORD`, `FTP_REMOTE_DIR=/`. Crear usuario local con permisos Read + Write sobre `C:\FTP_TA2`, permitir FTP convencional únicamente en loopback.
+Activar el entorno virtual:
 
 ```powershell
-python python/conexion.py
-python python/api_clima.py
+.\.venv\Scripts\Activate.ps1
+```
+
+Instalar las dependencias:
+
+```powershell
+python -m pip install -r python/requirements.txt
+```
+
+## 10. Configuración
+
+Crear el archivo de variables de entorno:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Completar las variables correspondientes a:
+
+- SQL Server.
+- Servicio SMTP.
+- OpenWeatherMap.
+- Servidor FTP.
+- Configuración de Flask.
+
+Las credenciales reales no se incluyen en el repositorio.
+
+Generar una clave secreta local:
+
+```powershell
+python -c "import secrets; from dotenv import set_key; set_key('.env', 'SECRET_KEY', secrets.token_hex(32))"
+```
+
+Ejecutar los scripts SQL de creación y actualización
+según el estado de la base de datos.
+
+## 11. Ejecución
+
+Iniciar el servidor Flask:
+
+```powershell
 python app.py
 ```
-Abrir http://127.0.0.1:5000/ . No utilizar Live Server para probar las API.
 
-## API y pruebas
-- `POST /api/contacto`: JSON con `nombre`, `email`, `mensaje`. HTTP 201 si se guarda, 400 ante validación fallida y 500 ante error de almacenamiento. `correo_enviado` indica si SMTP funcionó; un fallo SMTP no revierte el registro.
-- `GET /api/clima`: HTTP 200 con temperatura, humedad, descripción, viento, icono y fecha; 503 ante fallo del servicio externo.
-- Consultar `SELECT * FROM dbo.Contacto ORDER BY id_contacto DESC;` en SSMS para verificar persistencia.
-- `python python/subir_ftp.py`: transfiere los archivos permitidos con `ftplib`, excluyendo credenciales y entorno virtual.
+Acceder desde el navegador:
 
-## Seguridad y alcance
-No publicar `.env`, contraseñas, datos personales de contactos, `.venv` ni archivos de caché. SQL parametrizado, validación de entrada y STARTTLS para correo. Flask en modo debug y FTP sin cifrado se reservan para pruebas locales; no constituyen un despliegue productivo. El enlace del correo apunta a localhost y solo funciona en la máquina anfitriona. Para producción usar servidor WSGI, HTTPS, FTPS y certificado válido, permisos mínimos y controles antiabuso.
+http://127.0.0.1:5000
 
-## Documentación y repositorio
-- [Modelo entidad-relación](docs/modelo_entidad_relacion.md)
-- [Diagrama E/R](docs/modelo_er.png)
-- [Informe TA2](docs/Informe_TA2_Salazar_Jhonnatan.pdf)
-- Repositorio: https://github.com/Jhonna555/TA2_Salazar_Jhonnatan
+No utilizar Live Server para las funcionalidades
+que requieren los endpoints de Python.
+
+## 12. Transferencia FTP
+
+Verificar la disponibilidad del servidor FTP:
+
+```powershell
+Test-NetConnection 127.0.0.1 -Port 21
+```
+
+Ejecutar el script de transferencia:
+
+```powershell
+python python/subir_ftp.py
+```
+
+Durante la prueba funcional se transfirieron
+satisfactoriamente 59 archivos al servidor FTP local.
+
+## 13. Resultados de las pruebas
+
+| Prueba | Resultado |
+|---|---|
+| Disponibilidad de las páginas | 8 de 8, HTTP 200 |
+| Productos recuperados | 8 |
+| Categorías de productos | 6 |
+| Ofertas vigentes en diciembre de 2026 | 3 |
+| Noticias publicadas | 2 |
+| Registro de contacto | Satisfactorio |
+| Correo de confirmación | Recibido correctamente |
+| API del clima | Funcional |
+| Transferencia FTP | 59 archivos |
+| Sintaxis Python | Sin errores reportados |
+
+## 14. Seguridad y limitaciones
+
+- Variables sensibles almacenadas en el archivo .env.
+- Exclusión de credenciales mediante .gitignore.
+- Plantilla .env.example sin credenciales reales.
+- Modo Debug de Flask desactivado.
+- Consultas SQL parametrizadas en las funcionalidades
+  implementadas.
+- Auditoría de coincidencias de credenciales en archivos
+  de texto.
+- Exclusión de respaldos y documentos privados.
+
+El proyecto se ejecuta en un entorno académico local.
+La transferencia FTP no constituye un despliegue público
+del servidor Flask.
+
+La validación del certificado SQL Server, CSRF,
+rate limiting, FTPS y renovación de credenciales
+permanecen como mejoras pendientes.
+
+Las ofertas corresponden a registros de demostración
+académica y su vigencia depende de las fechas almacenadas
+en SQL Server.
+
+## 15. Autor
+
+Jhonnatan Salazar
+
+Universidad Internacional del Ecuador - UIDE
+
+Proyecto académico de Middleware - 2026.
